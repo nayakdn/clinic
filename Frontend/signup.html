@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Clinic Signup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    padding:20px;
+}
+
+.signup-container{
+    width:100%;
+    max-width:600px;
+    background:#ffffff;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.logo{
+    text-align:center;
+    font-size:60px;
+}
+
+h2{
+    text-align:center;
+    color:#1e40af;
+    margin-top:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.full-width{
+    grid-column:1 / -1;
+}
+
+label{
+    margin-bottom:6px;
+    font-weight:600;
+    color:#374151;
+}
+
+input, select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:14px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+.signup-btn{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signup-btn:hover{
+    background:#1d4ed8;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-link a{
+    color:#2563eb;
+    text-decoration:none;
+    font-weight:600;
+}
+
+@media(max-width:600px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="signup-container">
+
+    <div class="logo">🏥</div>
+
+    <h2>Hospital Clinic Signup</h2>
+    <p class="subtitle">Create Your Management System Account</p>
+
+    <form id="signupForm">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Hospital / Clinic Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Address</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Role</label>
+                <select required>
+                    <option value="">Select Role</option>
+                    <option>Administrator</option>
+                    <option>Doctor</option>
+                    <option>Receptionist</option>
+                    <option>Staff</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="signup-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Login Here</a>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        e.preventDefault();
+        alert("Passwords do not match!");
+        return;
+    }
+
+    e.preventDefault();
+    alert("Account Created Successfully!");
+
+    // Example redirect
+    // window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

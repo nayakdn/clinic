@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Hospital</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg,#0ea5e9,#2563eb);
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:20px;
+    }
+
+    .container{
+        width:100%;
+        max-width:900px;
+        background:#fff;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .title{
+        text-align:center;
+        margin-bottom:25px;
+        color:#1e3a8a;
+    }
+
+    .form-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .input-group{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .input-group label{
+        margin-bottom:8px;
+        font-weight:bold;
+        color:#374151;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea{
+        padding:12px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus{
+        border-color:#2563eb;
+    }
+
+    textarea{
+        resize:none;
+        min-height:100px;
+    }
+
+    .full-width{
+        grid-column:1/-1;
+    }
+
+    .btn-container{
+        text-align:center;
+        margin-top:25px;
+    }
+
+    button{
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:14px 35px;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+    }
+
+    .header-icon{
+        font-size:50px;
+        text-align:center;
+        margin-bottom:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-icon">🏥</div>
+
+    <h1 class="title">Create Hospital</h1>
+
+    <form id="hospitalForm">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Hospital Name</label>
+                <input type="text" placeholder="Enter Hospital Name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Hospital Code</label>
+                <input type="text" placeholder="HSP001" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="hospital@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+91 9876543210" required>
+            </div>
+
+            <div class="input-group">
+                <label>Hospital Type</label>
+                <select required>
+                    <option value="">Select Type</option>
+                    <option>General Hospital</option>
+                    <option>Specialty Hospital</option>
+                    <option>Teaching Hospital</option>
+                    <option>Children's Hospital</option>
+                    <option>Emergency Hospital</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Total Beds</label>
+                <input type="number" placeholder="100" required>
+            </div>
+
+            <div class="input-group">
+                <label>Established Date</label>
+                <input type="date">
+            </div>
+
+            <div class="input-group">
+                <label>Website</label>
+                <input type="url" placeholder="https://example.com">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Address</label>
+                <textarea placeholder="Enter Hospital Address"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>City</label>
+                <input type="text" placeholder="City">
+            </div>
+
+            <div class="input-group">
+                <label>State</label>
+                <input type="text" placeholder="State">
+            </div>
+
+            <div class="input-group">
+                <label>Country</label>
+                <input type="text" placeholder="Country">
+            </div>
+
+            <div class="input-group">
+                <label>Postal Code</label>
+                <input type="text" placeholder="411001">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Hospital Description</label>
+                <textarea placeholder="Brief information about the hospital"></textarea>
+            </div>
+
+        </div>
+
+        <div class="btn-container">
+            <button type="submit">Create Hospital</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+document.getElementById("hospitalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("Hospital Created Successfully!");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

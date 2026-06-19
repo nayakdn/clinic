@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Hospital Information</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#2563eb;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+.full-width{
+    grid-column:1 / -1;
+}
+
+textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.update-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.update-btn:hover{
+    background:#1d4ed8;
+}
+
+.reset-btn{
+    background:#dc2626;
+    color:white;
+}
+
+.reset-btn:hover{
+    background:#b91c1c;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🏥 Update Hospital Information</h1>
+        <p>Modify hospital or clinic details</p>
+    </div>
+
+    <form id="updateForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Hospital ID</label>
+                <input type="text" value="HSP001" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Name</label>
+                <input type="text" value="City Care Hospital" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" value="info@citycare.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" value="+91 9876543210" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Type</label>
+                <select>
+                    <option selected>General Hospital</option>
+                    <option>Specialty Hospital</option>
+                    <option>Children Hospital</option>
+                    <option>Teaching Hospital</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Total Beds</label>
+                <input type="number" value="150">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Address</label>
+                <textarea>123 Main Road, Pune, Maharashtra</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" value="Pune">
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input type="text" value="Maharashtra">
+            </div>
+
+            <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" value="411001">
+            </div>
+
+            <div class="form-group">
+                <label>Website</label>
+                <input type="url" value="https://www.citycarehospital.com">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Description</label>
+                <textarea>
+Multi-specialty hospital providing healthcare services, emergency care, and diagnostics.
+                </textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="btn update-btn">
+                Update Hospital
+            </button>
+
+            <button type="reset" class="btn reset-btn">
+                Reset
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+document.getElementById("updateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("Hospital information updated successfully!");
+
+    // Example API call:
+    // fetch('/api/hospital/update', {...})
+});
+</script>
+
+</body>
+</html>
